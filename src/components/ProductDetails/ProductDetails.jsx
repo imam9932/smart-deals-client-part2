@@ -2,6 +2,7 @@ import React, { use, useEffect, useRef, useState } from 'react';
 import { useLoaderData } from 'react-router';
 import { AuthContext } from '../../contexts/AuthContext';
 import Swal from 'sweetalert2';
+import axios from 'axios';
 
 const ProductDetails = () => {
     const { _id: productId } = useLoaderData();
@@ -10,12 +11,18 @@ const ProductDetails = () => {
     const { user } = use(AuthContext);
 
     useEffect(() => {
-        fetch(`http://localhost:3000/products/bids/${productId}`)
-            .then(res => res.json())
+
+        axios.get(`http://localhost:3000/products/bids/${productId}`)
             .then(data => {
-                console.log('bids for this product', data)
-                setBids(data);
+                console.log('after axios get', data);
+                setBids(data.data)
             })
+        // fetch(`http://localhost:3000/products/bids/${productId}`)
+        //     .then(res => res.json())
+        //     .then(data => {
+        //         console.log('bids for this product', data)
+        //         setBids(data);
+        // })
     }, [productId])
 
     const handleBidModalOpen = () => {
@@ -131,36 +138,36 @@ const ProductDetails = () => {
                         <tbody>
                             {/* row 1 */}
                             {
-                                bids.map((bid, index) =><tr>
-                                <th>{index + 1} </th>
-                                <td>
-                                    <div className="flex items-center gap-3">
-                                        <div className="avatar">
-                                            <div className="mask mask-squircle h-12 w-12">
-                                                <img
-                                                    src="https://img.daisyui.com/images/profile/demo/2@94.webp"
-                                                    alt="Avatar Tailwind CSS Component" />
+                                bids.map((bid, index) => <tr>
+                                    <th>{index + 1} </th>
+                                    <td>
+                                        <div className="flex items-center gap-3">
+                                            <div className="avatar">
+                                                <div className="mask mask-squircle h-12 w-12">
+                                                    <img
+                                                        src="https://img.daisyui.com/images/profile/demo/2@94.webp"
+                                                        alt="Avatar Tailwind CSS Component" />
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div className="font-bold">{bid.buyer_name}</div>
+                                                <div className="text-sm opacity-50">United States</div>
                                             </div>
                                         </div>
-                                        <div>
-                                            <div className="font-bold">{bid.buyer_name}</div>
-                                            <div className="text-sm opacity-50">United States</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    {bid.buyer_email}
-                                </td>
-                                <td>{bid.bid_price}</td>
-                                <th>
-                                    <button className="btn btn-ghost btn-xs">details</button>
-                                </th>
-                            </tr>)
+                                    </td>
+                                    <td>
+                                        {bid.buyer_email}
+                                    </td>
+                                    <td>{bid.bid_price}</td>
+                                    <th>
+                                        <button className="btn btn-ghost btn-xs">details</button>
+                                    </th>
+                                </tr>)
                             }
                             {/* row 2 */}
-                            
+
                         </tbody>
-                       
+
                     </table>
                 </div>
             </div>
